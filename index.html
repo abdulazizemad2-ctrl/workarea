@@ -129,6 +129,47 @@ summary::after{content:'+';font-family:'Russo One',sans-serif;color:var(--cyan);
 details[open] summary::after{content:'−'}
 details ul{margin:0 0 16px;padding-inline-start:20px;display:grid;gap:6px;color:#D5DFEA}
 details li::marker{color:var(--cyan)}
+/* reviews */
+[hidden]{display:none!important}
+.rv-top{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;margin-bottom:28px}
+.score{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.score .num{font-size:clamp(56px,8vw,80px);color:var(--neon);line-height:1}
+.score>span:not(.num):not(.stars){color:var(--soft);font-size:15px}
+.stars{display:inline-flex;gap:2px;color:var(--neon);font-size:22px;letter-spacing:0;line-height:1}
+.stars i{font-style:normal}.stars i.off{color:var(--line)}
+.dist{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px;display:grid;gap:10px;align-content:center}
+.dist div{display:grid;grid-template-columns:28px minmax(0,1fr) 36px;align-items:center;gap:12px;font-size:15px;color:var(--soft)}
+.dist .bar{height:8px;border-radius:99px;background:var(--deep);overflow:hidden}
+.dist .bar b{display:block;height:100%;background:var(--cyan);border-radius:99px}
+.rv-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.rv .h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rv .h b{font-size:17px}
+.rv .stars{font-size:18px}
+.rv p{color:#D5DFEA;font-size:16px;line-height:1.7;white-space:pre-line}
+.rv .m{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--soft)}
+.rv .m .chip{font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--line)}
+.rv-empty{border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--soft)}
+.more{display:flex;justify-content:center;margin-top:16px}
+.rate{margin-top:56px;background:var(--card);border:1px solid var(--cyan);border-radius:22px;padding:clamp(22px,4vw,36px);scroll-margin-top:90px}
+.rate h2{margin-bottom:6px}.rate>p{color:var(--soft);margin-bottom:22px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fld{display:grid;gap:6px}.fld.full{grid-column:1/-1}
+.fld label,.fld .lb{font-weight:800;font-size:15px}
+.fld small{color:var(--soft);font-weight:500}
+.fld input,.fld select,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--deep);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:48px}
+.fld textarea{min-height:120px;resize:vertical;line-height:1.7}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--cyan);outline:0}
+.pick{display:flex;flex-direction:row-reverse;justify-content:flex-start;gap:4px}
+.pick{position:relative}.pick input{position:absolute;opacity:0;width:1px;height:1px;margin:0;inset-inline-start:0}
+.pick label{font-size:38px;line-height:1;color:var(--line);cursor:pointer;padding:2px;transition:color .1s}
+.pick input:checked~label,.pick label:hover,.pick label:hover~label{color:var(--neon)}
+.pick input:focus-visible+label{outline:3px solid var(--cyan);outline-offset:2px;border-radius:6px}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fact-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:18px}
+.msg{font-weight:700;font-size:15px}.msg.ok{color:var(--neon)}.msg.err{color:#FF8A80}
+.btn[disabled]{opacity:.6;cursor:wait}
+@media(max-width:760px){.rv-top,.rv-list,.fgrid{grid-template-columns:minmax(0,1fr)}}
 /* footer */
 footer{background:var(--deep);border-top:1px solid var(--line);padding:28px 0 120px;position:relative;overflow:hidden}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;color:var(--soft);font-size:15px}
@@ -157,6 +198,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <a href="#how">كيف تطلب</a>
 <a href="#deliver">ماذا تستلم</a>
 <a href="#policies">السياسات</a>
+<a href="#reviews">آراء العملاء</a>
 </nav>
 <div class="foot"><a class="btn btn-neon wa" data-msg="السلام عليكم، أبي أطلب خدمة من Work Area" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg>اطلب عبر واتساب</a><span>واتساب: <span class="num phone">053 840 0646</span></span></div>
 </aside>
@@ -265,6 +307,38 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 </div>
 </div>
 </section>
+<section class="view" id="v-reviews">
+<div class="wrap">
+<div class="vh"><div class="kick">آراء العملاء</div><h2>ماذا قال من تعامل معنا</h2><p>تقييمات كتبها عملاؤنا بعد استلام خدماتهم، تُنشر كما وصلت.</p></div>
+<div class="rv-top" id="rvTop" hidden>
+<div class="score"><span class="num" id="rvAvg">0</span><span class="stars" id="rvAvgStars"></span><span id="rvCount"></span></div>
+<div class="dist" id="rvDist"></div>
+</div>
+<div class="rv-list" id="rvList"></div>
+<div class="rv-empty" id="rvEmpty">جارٍ تحميل التقييمات…</div>
+<div class="more"><button class="btn btn-line" id="rvMore" type="button" hidden>عرض المزيد</button></div>
+
+<form class="rate" id="rate" novalidate>
+<h2>قيّم خدمتنا</h2>
+<p>استلمت عملك؟ رأيك يساعدنا نتحسن، ويساعد غيرك يقرر.</p>
+<div class="fgrid">
+<div class="fld full"><span class="lb" id="starsLb">تقييمك</span>
+<div class="pick" role="radiogroup" aria-labelledby="starsLb">
+<input type="radio" name="stars" id="s5" value="5"><label for="s5" title="ممتاز">★</label>
+<input type="radio" name="stars" id="s4" value="4"><label for="s4" title="جيد جداً">★</label>
+<input type="radio" name="stars" id="s3" value="3"><label for="s3" title="جيد">★</label>
+<input type="radio" name="stars" id="s2" value="2"><label for="s2" title="مقبول">★</label>
+<input type="radio" name="stars" id="s1" value="1"><label for="s1" title="ضعيف">★</label>
+</div></div>
+<div class="fld"><label for="rName">اسمك <small>(اختياري، يظهر للزوار)</small></label><input id="rName" name="name" maxlength="40" autocomplete="given-name" placeholder="مثال: سارة، أو طالب قانون"></div>
+<div class="fld"><label for="rService">الخدمة التي استلمتها</label><select id="rService" name="service"><option value="">اختر الخدمة</option></select></div>
+<div class="fld full"><label for="rComment">رأيك في الخدمة</label><textarea id="rComment" name="comment" maxlength="600" placeholder="كيف كانت جودة العمل والالتزام بالموعد والتعامل؟"></textarea></div>
+<div class="hp" aria-hidden="true"><label for="rWeb">الموقع</label><input id="rWeb" name="website" tabindex="-1" autocomplete="off"></div>
+</div>
+<div class="fact-row"><button class="btn btn-neon" id="rSend" type="submit">أرسل التقييم</button><span class="msg" id="rMsg" role="status" aria-live="polite"></span></div>
+</form>
+</div>
+</section>
 </main>
 
 <footer>
@@ -290,18 +364,78 @@ const gets=[['البحث والمقال',['Word قابل للتعديل','PDF','
 document.getElementById('gets').innerHTML=gets.map(([t,c])=>`<div class="get"><h3>${t}</h3><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 document.querySelectorAll('a.wa').forEach(a=>{a.href=link(a.dataset.msg||'');a.target='_blank';a.rel='noopener'});
 
-const views=['home','prices','offer','how','deliver','policies'];
+const views=['home','prices','offer','how','deliver','policies','reviews'];
 const body=document.body,btn=document.getElementById('menuBtn');
 const setOpen=o=>{body.classList.toggle('open',o);btn.setAttribute('aria-expanded',o)};
 btn.onclick=()=>setOpen(true);
 document.getElementById('closeBtn').onclick=()=>setOpen(false);
 document.getElementById('scrim').onclick=()=>setOpen(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
-const route=()=>{let h=location.hash.slice(1);if(!views.includes(h))h='home';
+const route=()=>{let h=location.hash.slice(1),toForm=h==='rate';if(toForm)h='reviews';if(!views.includes(h))h='home';
  views.forEach(v=>document.getElementById('v-'+v).classList.toggle('show',v===h));
  document.querySelectorAll('.drawer nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
- setOpen(false);scrollTo(0,0)};
+ setOpen(false);if(toForm)requestAnimationFrame(()=>document.getElementById('rate').scrollIntoView());else scrollTo(0,0)};
 addEventListener('hashchange',route);route();
+}
+</script>
+
+<script>
+{
+/* التقييمات — ضع هنا رابط تطبيق الويب من Google Apps Script */
+const REVIEWS_URL='';
+const PAGE=10;
+const $=id=>document.getElementById(id);
+const services=[...document.querySelectorAll('#groups .nm')].map(e=>e.textContent);
+const sel=$('rService');
+[...services,'خدمة أخرى'].forEach(t=>{const o=document.createElement('option');o.value=o.textContent=t;sel.appendChild(o)});
+const starsEl=n=>{const s=document.createElement('span');s.className='stars';s.setAttribute('aria-label',n+' من 5');
+ for(let i=1;i<=5;i++){const x=document.createElement('i');x.textContent='★';if(i>Math.round(n))x.className='off';s.appendChild(x)}return s};
+const fmt=d=>{const t=new Date(d);return isNaN(t)?'':t.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{year:'numeric',month:'long'})};
+let all=[],shown=0;
+const card=r=>{const c=document.createElement('article');c.className='rv';
+ const h=document.createElement('div');h.className='h';const b=document.createElement('b');b.textContent=r.name||'عميل Work Area';h.append(b,starsEl(r.stars));
+ const p=document.createElement('p');p.textContent=r.comment;
+ const m=document.createElement('div');m.className='m';
+ if(r.service){const ch=document.createElement('span');ch.className='chip';ch.textContent=r.service;m.appendChild(ch)}
+ const dt=document.createElement('span');dt.textContent=fmt(r.date);m.appendChild(dt);
+ c.append(h,p,m);return c};
+const more=()=>{all.slice(shown,shown+PAGE).forEach(r=>$('rvList').appendChild(card(r)));shown=Math.min(all.length,shown+PAGE);$('rvMore').hidden=shown>=all.length};
+$('rvMore').onclick=more;
+const render=list=>{all=list.filter(r=>r&&r.stars>=1&&r.stars<=5&&r.comment);shown=0;$('rvList').textContent='';
+ if(!all.length){$('rvTop').hidden=true;$('rvEmpty').hidden=false;$('rvEmpty').textContent='لا توجد تقييمات منشورة بعد. كن أول من يقيّم خدمتنا.';$('rvMore').hidden=true;return}
+ $('rvEmpty').hidden=true;$('rvTop').hidden=false;
+ const avg=all.reduce((a,r)=>a+r.stars,0)/all.length;
+ $('rvAvg').textContent=avg.toFixed(1);$('rvAvgStars').replaceWith(Object.assign(starsEl(avg),{id:'rvAvgStars'}));
+ $('rvCount').textContent='من '+all.length+' تقييم';
+ const d=$('rvDist');d.textContent='';
+ for(let n=5;n>=1;n--){const k=all.filter(r=>r.stars===n).length,row=document.createElement('div');
+  const l=document.createElement('span');l.className='num';l.textContent=n+'★';
+  const bar=document.createElement('span');bar.className='bar';const fill=document.createElement('b');fill.style.width=(k/all.length*100)+'%';bar.appendChild(fill);
+  const c=document.createElement('span');c.className='num';c.textContent=k;row.append(l,bar,c);d.appendChild(row)}
+ more()};
+const load=()=>{if(!REVIEWS_URL){render([]);return}
+ const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);
+ fetch(REVIEWS_URL,{signal:ctl.signal}).then(r=>r.json()).then(j=>{clearTimeout(t);render(j.reviews||[])})
+ .catch(()=>{clearTimeout(t);$('rvEmpty').hidden=false;$('rvEmpty').textContent='تعذّر تحميل التقييمات الآن، حاول لاحقاً.'})};
+load();
+
+const KEY='wa-review-sent';
+const msg=(t,ok)=>{$('rMsg').textContent=t;$('rMsg').className='msg '+(ok?'ok':'err')};
+$('rate').addEventListener('submit',e=>{e.preventDefault();
+ const f=e.target,stars=Number((f.querySelector('input[name=stars]:checked')||{}).value||0),comment=f.comment.value.trim();
+ if(!stars)return msg('اختر عدد النجوم أولاً.');
+ if(comment.length<3)return msg('اكتب رأيك في الخدمة ولو بسطر.');
+ if(!REVIEWS_URL)return msg('استقبال التقييمات غير مفعّل بعد.');
+ let sentAt=0;try{sentAt=Number(localStorage.getItem(KEY))||0}catch(_){}
+ if(Date.now()-sentAt<6e4)return msg('وصلنا تقييمك قبل قليل، شكراً لك.',true);
+ const data={stars,comment,name:f.name.value.trim(),service:f.service.value,website:f.website.value};
+ $('rSend').disabled=true;msg('جارٍ الإرسال…',true);
+ fetch(REVIEWS_URL,{method:'POST',body:JSON.stringify(data)}).then(r=>r.json()).then(j=>{
+  if(!j.ok)throw 0;
+  try{localStorage.setItem(KEY,String(Date.now()))}catch(_){}
+  f.reset();msg('شكراً لك! تم نشر تقييمك.',true);
+  all.unshift({...data,name:data.name||'عميل Work Area',date:new Date().toISOString()});render(all.slice());
+ }).catch(()=>msg('لم يُرسل التقييم، تأكد من الاتصال وحاول مرة أخرى.')).finally(()=>{$('rSend').disabled=false})});
 }
 </script>
 </body>
