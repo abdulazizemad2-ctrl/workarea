@@ -30,10 +30,9 @@
 
 ## التقييمات
 
-تُحفظ في Google Sheet عبر Google Apps Script (الكود في `reviews-backend.gs`).
+تُحفظ في قاعدة بيانات Supabase مجانية.
 
-1. أنشئ جدول Google Sheets جديداً، ثم Extensions › Apps Script، والصق `reviews-backend.gs`.
-2. Deploy › New deployment › Web app، مع Execute as: Me و Who has access: Anyone.
-3. ضع رابط `/exec` في المتغير `REVIEWS_URL` في آخر `index.html`.
+1. أنشئ مشروعاً في supabase.com، ثم SQL Editor › New query، والصق `supabase-setup.sql` واضغط Run.
+2. من Project Settings › API انسخ Project URL والمفتاح العام (publishable أو anon)، وضعهما في `SUPABASE_URL` و `SUPABASE_KEY` في آخر `index.html`. لا تضع المفتاح السري (secret / service_role) أبداً.
 
-لإخفاء تقييم مسيء أو مزعج: اكتب «لا» في خانة «منشور» في صفه.
+لإخفاء تقييم مسيء أو مزعج: Table Editor › reviews › غيّر `published` إلى `false`.

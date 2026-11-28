@@ -381,8 +381,12 @@ addEventListener('hashchange',route);route();
 
 <script>
 {
-/* التقييمات — ضع هنا رابط تطبيق الويب من Google Apps Script */
-const REVIEWS_URL='';
+/* التقييمات — من Supabase › Project Settings › API */
+const SUPABASE_URL='';   /* مثال: https://abcd1234.supabase.co */
+const SUPABASE_KEY='';   /* المفتاح العام: publishable أو anon (وليس secret / service_role) */
+const ON=!!(SUPABASE_URL&&SUPABASE_KEY);
+const API=SUPABASE_URL.replace(/\/+$/,'')+'/rest/v1/reviews';
+const HDR={apikey:SUPABASE_KEY};
 const PAGE=10;
 const $=id=>document.getElementById(id);
 const services=[...document.querySelectorAll('#groups .nm')].map(e=>e.textContent);
@@ -413,9 +417,10 @@ const render=list=>{all=list.filter(r=>r&&r.stars>=1&&r.stars<=5&&r.comment);sho
   const bar=document.createElement('span');bar.className='bar';const fill=document.createElement('b');fill.style.width=(k/all.length*100)+'%';bar.appendChild(fill);
   const c=document.createElement('span');c.className='num';c.textContent=k;row.append(l,bar,c);d.appendChild(row)}
  more()};
-const load=()=>{if(!REVIEWS_URL){render([]);return}
+const load=()=>{if(!ON){render([]);return}
  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);
- fetch(REVIEWS_URL,{signal:ctl.signal}).then(r=>r.json()).then(j=>{clearTimeout(t);render(j.reviews||[])})
+ fetch(API+'?select=name,service,stars,comment,created_at&order=created_at.desc&limit=1000',{headers:HDR,signal:ctl.signal})
+ .then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{clearTimeout(t);render(j.map(r=>({...r,date:r.created_at})))})
  .catch(()=>{clearTimeout(t);$('rvEmpty').hidden=false;$('rvEmpty').textContent='تعذّر تحميل التقييمات الآن، حاول لاحقاً.'})};
 load();
 
@@ -425,13 +430,14 @@ $('rate').addEventListener('submit',e=>{e.preventDefault();
  const f=e.target,stars=Number((f.querySelector('input[name=stars]:checked')||{}).value||0),comment=f.comment.value.trim();
  if(!stars)return msg('اختر عدد النجوم أولاً.');
  if(comment.length<3)return msg('اكتب رأيك في الخدمة ولو بسطر.');
- if(!REVIEWS_URL)return msg('استقبال التقييمات غير مفعّل بعد.');
+ if(!ON)return msg('استقبال التقييمات غير مفعّل بعد.');
  let sentAt=0;try{sentAt=Number(localStorage.getItem(KEY))||0}catch(_){}
  if(Date.now()-sentAt<6e4)return msg('وصلنا تقييمك قبل قليل، شكراً لك.',true);
- const data={stars,comment,name:f.name.value.trim(),service:f.service.value,website:f.website.value};
+ if(f.website.value)return msg('شكراً لك!',true);
+ const data={stars,comment:comment.slice(0,600),name:f.name.value.trim().slice(0,40)||null,service:f.service.value||null};
  $('rSend').disabled=true;msg('جارٍ الإرسال…',true);
- fetch(REVIEWS_URL,{method:'POST',body:JSON.stringify(data)}).then(r=>r.json()).then(j=>{
-  if(!j.ok)throw 0;
+ fetch(API,{method:'POST',headers:{...HDR,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(data)}).then(r=>{
+  if(!r.ok)throw 0;
   try{localStorage.setItem(KEY,String(Date.now()))}catch(_){}
   f.reset();msg('شكراً لك! تم نشر تقييمك.',true);
   all.unshift({...data,name:data.name||'عميل Work Area',date:new Date().toISOString()});render(all.slice());
