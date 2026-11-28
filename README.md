@@ -35,4 +35,6 @@
 1. أنشئ مشروعاً في supabase.com، ثم SQL Editor › New query، والصق `supabase-setup.sql` واضغط Run.
 2. من Project Settings › API انسخ Project URL والمفتاح العام (publishable أو anon)، وضعهما في `SUPABASE_URL` و `SUPABASE_KEY` في آخر `index.html`. لا تضع المفتاح السري (secret / service_role) أبداً.
 
+الصفحة الرئيسية تعرض متوسط التقييم وآخر 3 تقييمات من نفس الجدول، مع زر لكل التقييمات وزر لنموذج التقييم.
+
 لإخفاء تقييم مسيء أو مزعج: Table Editor › reviews › غيّر `published` إلى `false`.
