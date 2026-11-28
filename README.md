@@ -12,6 +12,7 @@
 - كيف تطلب
 - ماذا تستلم
 - السياسات
+- آراء العملاء (`#reviews`)، ونموذج التقييم مباشرة (`#rate`)
 
 كل أزرار الطلب تفتح محادثة واتساب مع 0538400646 برسالة جاهزة.
 
@@ -26,3 +27,12 @@
 - الأسعار: مصفوفة `groups` داخل وسم `<script>` في آخر الملف.
 - رقم الواتساب: المتغير `PHONE` في نفس المكان.
 - السياسات: عناصر `<details>` في قسم `v-policies`.
+
+## التقييمات
+
+تُحفظ في قاعدة بيانات Supabase مجانية.
+
+1. أنشئ مشروعاً في supabase.com، ثم SQL Editor › New query، والصق `supabase-setup.sql` واضغط Run.
+2. من Project Settings › API انسخ Project URL والمفتاح العام (publishable أو anon)، وضعهما في `SUPABASE_URL` و `SUPABASE_KEY` في آخر `index.html`. لا تضع المفتاح السري (secret / service_role) أبداً.
+
+لإخفاء تقييم مسيء أو مزعج: Table Editor › reviews › غيّر `published` إلى `false`.
